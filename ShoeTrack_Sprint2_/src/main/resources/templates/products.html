@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Modelos de calzado')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 1 / CATÁLOGO</span><h1>Modelos de calzado</h1><p>Gestiona referencias, precios y estado comercial.</p></div><a th:href="@{/catalogo}" class="btn btn-outline">Ver catálogo</a></div>
+<section class="card" sec:authorize="hasRole('GERENTE')"><h2>Registrar modelo</h2>
+<form th:action="@{/productos}" method="post" class="form-grid grid-3">
+<label>SKU<input name="sku" required placeholder="ST-005"></label><label>Nombre<input name="name" required placeholder="Runner Classic"></label><label>Marca<input name="brand" required></label>
+<label>Categoría<input name="category" placeholder="Deportivo"></label><label>Material<input name="material" placeholder="Cuero"></label><label>Precio (COP)<input name="price" type="number" min="1" step="0.01" required></label>
+<label class="span-2">Descripción<input name="description"></label><label>URL de imagen (opcional)<input name="imageUrl" type="url"></label>
+<div><button class="btn btn-primary" type="submit">Guardar modelo</button></div></form></section>
+<section class="card"><h2>Modelos registrados</h2><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Modelo</th><th>Marca</th><th>Precio</th><th>Estado</th><th sec:authorize="hasRole('GERENTE')">Modificar estado</th></tr></thead>
+<tbody><tr th:each="p:${products}"><td th:text="${p.sku}"></td><td th:text="${p.name}"></td><td th:text="${p.brand}"></td>
+<td th:text="'$'+${#numbers.formatDecimal(p.price,1,'POINT',0,'COMMA')}"></td><td><span class="status" th:text="${p.status}"></span></td>
+<td sec:authorize="hasRole('GERENTE')"><form th:if="${p.status.name() != 'DESCONTINUADO'}" th:action="@{/productos/{id}/estado(id=${p.id})}" method="post" class="inline-form">
+<select name="status"><option value="ACTIVO">ACTIVO</option><option value="AGOTADO">AGOTADO</option><option value="DESCONTINUADO">DESCONTINUADO</option></select><button class="btn btn-outline small">Aplicar</button></form>
+<span th:if="${p.status.name() == 'DESCONTINUADO'}" class="muted">Bloqueado</span></td></tr></tbody></table></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

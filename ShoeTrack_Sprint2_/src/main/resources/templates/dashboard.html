@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Panel general')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 2 · CENTRO DE OPERACIONES</span><h1>Panel general</h1><p th:text="'Bienvenido: '+${username}">Bienvenido</p></div><a class="btn btn-outline" th:href="@{/catalogo}">Ver catálogo público</a></div>
+<div class="metrics"><div class="metric"><span>Modelos registrados</span><strong th:text="${productCount}">0</strong><small>Catálogo</small></div>
+<div class="metric"><span>Unidades en inventario</span><strong th:text="${totalUnits}">0</strong><small>Todas las ubicaciones</small></div>
+<div class="metric"><span>Ventas registradas</span><strong th:text="${saleCount}">0</strong><small>Histórico local</small></div>
+<div class="metric"><span>Ventas por cobrar</span><strong th:text="${pendingCount}">0</strong><small>Esperando al cajero</small></div></div>
+<div class="two-cols"><section class="card"><h2>Accesos por área</h2><p>Solo se muestran los módulos autorizados para tu cuenta.</p><div class="quicklinks">
+<a sec:authorize="hasAnyRole('BODEGA','GERENTE','ADMIN')" th:href="@{/inventario}">Inventario <span>→</span></a>
+<a sec:authorize="hasAnyRole('VENDEDOR','CAJERO','GERENTE','ADMIN')" th:href="@{/ventas}">Punto de venta <span>→</span></a>
+<a th:href="@{/catalogo}">Catálogo público <span>→</span></a></div></section>
+<section class="card"><h2>Ventas recientes</h2><div class="table-wrap"><table><thead><tr><th>Código</th><th>Total</th><th>Estado</th></tr></thead>
+<tbody><tr th:each="s:${recentSales}"><td th:text="${s.code}"></td><td th:text="' $'+${#numbers.formatDecimal(s.total,1,'POINT',0,'COMMA')}"></td><td><span class="status" th:text="${s.status}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(recentSales)}"><td colspan="3">Aún no hay ventas.</td></tr></tbody></table></div></section></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

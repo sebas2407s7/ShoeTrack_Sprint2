@@ -1,0 +1,17 @@
+erDiagram
+  USER_ACCOUNTS { bigint id PK string email string user_role string passwordHash }
+  PRODUCTS { bigint id PK string sku string brand decimal price string status }
+  LOCATIONS { bigint id PK string name string type string shelf }
+  STOCK_ITEMS { bigint id PK bigint product_id FK bigint location_id FK string size string color int quantity }
+  STOCK_MOVEMENTS { bigint id PK bigint product_id FK bigint origin_id FK bigint destination_id FK int quantity string type }
+  SALES { bigint id PK string code string status decimal total }
+  SALE_LINES { bigint id PK bigint sale_id FK bigint product_id FK bigint location_id FK int quantity }
+  CASH_CLOSINGS { bigint id PK date closing_day decimal cash decimal total }
+  AUDIT_LOGS { bigint id PK string actor string action string previousHash string hash }
+  PRODUCTS ||--o{ STOCK_ITEMS : tiene
+  LOCATIONS ||--o{ STOCK_ITEMS : contiene
+  PRODUCTS ||--o{ STOCK_MOVEMENTS : registra
+  LOCATIONS ||--o{ STOCK_MOVEMENTS : mueve
+  SALES ||--o{ SALE_LINES : contiene
+  PRODUCTS ||--o{ SALE_LINES : vendido
+  LOCATIONS ||--o{ SALE_LINES : origen

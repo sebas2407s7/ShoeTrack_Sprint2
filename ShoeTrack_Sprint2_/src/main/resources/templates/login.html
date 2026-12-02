@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Iniciar sesión')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<section class="auth-screen"><div class="auth-card"><div class="eyebrow">ACCESO SEGURO</div>
+<h1>Tu operación, <em>en orden.</em></h1><p>Ingresa con la cuenta de tu área para continuar.</p>
+<div class="alert bad" th:if="${param.error}">Credenciales incorrectas, cuenta inactiva o bloqueada temporalmente.</div>
+<div class="alert good" th:if="${param.logout}">Sesión cerrada correctamente.</div>
+<form th:action="@{/login}" method="post" class="form-grid">
+<label>Correo corporativo<input name="username" type="email" placeholder="usuario@shoetrack.local" required autofocus></label>
+<label>Contraseña<input name="password" type="password" placeholder="••••••••" required></label>
+<button class="btn btn-primary" type="submit">Entrar a ShoeTrack</button></form>
+<a class="text-link" th:href="@{/recuperar}">¿Olvidaste tu contraseña?</a>
+<div class="demo-note"><strong>Acceso de demostración</strong><p>admin@shoetrack.local<br>Demo1234!</p><small>Para probar otras áreas, cambia “admin” por gerente, vendedor, cajero, bodega, envios, servicio, calidad, auditor o cliente.</small></div>
+</div><div class="auth-side"><span class="side-tag">SHOETRACK / SPRINT 2 · H2 LOCAL</span><h2>Inventario preciso.<br>Ventas claras.<br><i>Control total.</i></h2>
+<div class="shoe-hero"><img th:src="@{/img/shoe.svg}" alt="Icono de calzado"></div><p>Inventario por talla · Transferencias · Ventas · Caja</p></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

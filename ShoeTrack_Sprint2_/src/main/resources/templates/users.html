@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Usuarios y roles')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 1 / ADMINISTRACIÓN</span><h1>Usuarios y permisos</h1><p>10 roles con acceso limitado a sus módulos autorizados.</p></div></div>
+<section class="card"><h2>Crear usuario</h2><form th:action="@{/usuarios}" method="post" class="form-grid grid-3"><label>Nombre completo<input name="name" required></label>
+<label>Correo<input type="email" name="email" required></label><label>Contraseña (8+, mayúscula, minúscula, número, símbolo)<input type="password" name="password" minlength="8" required></label>
+<label>Rol<select name="role"><option th:each="role:${roles}" th:value="${role}" th:text="${role}"></option></select></label>
+<div class="align-end"><button class="btn btn-primary" type="submit">Crear cuenta</button></div></form></section>
+<section class="card"><h2>Listado de usuarios</h2><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol / cambiar</th><th>Estado</th><th>Acción</th></tr></thead>
+<tbody><tr th:each="u:${users}"><td th:text="${u.fullName}"></td><td th:text="${u.email}"></td><td><form class="inline-form" th:action="@{/usuarios/{id}/rol(id=${u.id})}" method="post">
+<select name="role"><option th:each="r:${roles}" th:value="${r}" th:text="${r}" th:selected="${r == u.role}"></option></select>
+<button class="btn btn-outline small" type="submit">Guardar</button></form></td>
+<td><span class="status" th:text="${u.active} ? 'ACTIVO' : 'INACTIVO'"></span></td><td><form th:action="@{/usuarios/{id}/alternar(id=${u.id})}" method="post"><button class="btn btn-outline small" type="submit" th:text="${u.active} ? 'Desactivar' : 'Activar'"></button></form></td></tr></tbody></table></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

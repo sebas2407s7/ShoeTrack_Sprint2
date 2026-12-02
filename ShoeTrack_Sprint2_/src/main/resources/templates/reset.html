@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Nueva contraseña')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<section class="narrow card"><div class="eyebrow">ENLACE TEMPORAL</div><h1>Crear contraseña nueva</h1>
+<div th:if="${valid}"><form th:action="@{/restablecer}" method="post" class="form-grid"><input type="hidden" name="token" th:value="${token}">
+<label>Contraseña nueva<input name="password" type="password" minlength="8" maxlength="72" required></label><button type="submit" class="btn btn-primary">Actualizar contraseña</button></form></div>
+<p th:unless="${valid}" class="alert bad">Este enlace es inválido, ya fue usado o caducó.</p></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

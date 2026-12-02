@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Comprobante de venta')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap"><section class="card narrow">
+<span class="eyebrow">SHOETRACK · COMPROBANTE INTERNO</span>
+<h1 th:text="${sale.code}">Venta</h1>
+<p><strong>Fecha:</strong> <span th:text="${#temporals.format(sale.createdAt,'dd/MM/yyyy HH:mm')}"></span></p>
+<p><strong>Estado:</strong> <span th:text="${sale.status}"></span></p>
+<p><strong>Atendió:</strong> <span th:text="${sale.createdBy}"></span></p>
+<p><strong>Pago:</strong> <span th:text="${sale.paymentMethod != null ? sale.paymentMethod : 'Pendiente'}"></span></p>
+<div class="table-wrap"><table><thead><tr><th>Producto</th><th>Talla</th><th>Color</th><th>Unidades</th><th>Valor</th></tr></thead><tbody>
+<tr th:each="l:${lines}"><td th:text="${l.product.name}"></td><td th:text="${l.size}"></td><td th:text="${l.color}"></td><td th:text="${l.quantity}"></td><td th:text="${l.unitPrice * l.quantity}"></td></tr>
+</tbody></table></div><h2 th:text="'Total COP $'+${sale.total}"></h2>
+<p class="muted">Documento interno de demostración; no reemplaza factura electrónica.</p>
+<button type="button" class="btn btn-primary" onclick="window.print()">Imprimir</button>
+<a class="btn btn-outline" th:href="@{/ventas}">Volver a ventas</a>
+</section></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

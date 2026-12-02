@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Ubicaciones')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">LOGÍSTICA</span><h1>Bodegas y tiendas</h1><p>Ubicaciones físicas registradas en el sistema.</p></div><a th:href="@{/inventario}" class="btn btn-outline">Inventario</a></div>
+<section class="card" sec:authorize="hasRole('BODEGA')"><h2>Nueva ubicación</h2><form th:action="@{/ubicaciones}" method="post" class="form-grid grid-3"><label>Nombre<input name="name" required placeholder="Tienda Sur"></label>
+<label>Tipo<select name="type"><option value="BODEGA">Bodega</option><option value="TIENDA">Tienda</option></select></label><label>Estante / zona<input name="shelf" maxlength="120" placeholder="Estante A, zona 2"></label><div class="align-end"><button type="submit" class="btn btn-primary">Registrar</button></div></form></section>
+<section class="card"><h2>Ubicaciones activas</h2><table><thead><tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Estante / zona</th></tr></thead>
+<tbody><tr th:each="l:${locations}"><td th:text="${l.id}"></td><td th:text="${l.name}"></td><td th:text="${l.type}"></td><td th:text="${l.shelf}"></td></tr></tbody></table></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

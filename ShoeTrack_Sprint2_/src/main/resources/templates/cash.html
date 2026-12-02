@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Arqueo y cierre de caja')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div><div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 2 / CAJA</span><h1>Arqueo y cierre de caja</h1><p>Cierre diario de cobros registrados y comparación del efectivo contado.</p></div></div>
+<section class="card" sec:authorize="hasRole('CAJERO')"><h2>Cerrar la caja de hoy</h2>
+<p class="muted" th:if="${closedToday}">La caja de hoy ya fue cerrada.</p>
+<form th:unless="${closedToday}" th:action="@{/caja/cerrar}" method="post" class="form-grid grid-3">
+<label>Efectivo contado (COP)<input type="number" name="countedCash" min="0" step="0.01" required></label>
+<div class="align-end"><button class="btn btn-primary" type="submit">Registrar cierre del día</button></div></form></section>
+<section class="card"><h2>Historial de cierres</h2><div class="table-wrap"><table><thead><tr><th>Día</th><th>Efectivo esperado</th><th>Tarjeta</th><th>Transferencia</th><th>Total cobrado</th><th>Efectivo contado</th><th>Diferencia</th><th>Responsable</th></tr></thead>
+<tbody><tr th:each="c:${closings}"><td th:text="${c.date}"></td><td th:text="${c.cash}"></td><td th:text="${c.card}"></td><td th:text="${c.transfer}"></td><td th:text="${c.total}"></td><td th:text="${c.countedCash}"></td><td th:text="${c.difference}"></td><td th:text="${c.actor}"></td></tr>
+<tr th:if="${#lists.isEmpty(closings)}"><td colspan="8">Aún no hay cierres registrados.</td></tr></tbody></table></div>
+<p class="muted">Los totales son cobros brutos del día; los reembolsos autorizados se registran en Garantías.</p>
+</section></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

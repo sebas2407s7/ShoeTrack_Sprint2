@@ -1,0 +1,817 @@
+openapi: 3.0.3
+info:
+  title: ShoeTrack — Contrato de rutas Spring MVC
+  version: 1.0.0
+  description: >-
+    Documento de navegación y formularios HTML del proyecto local académico.
+    No implica una API REST ni un despliegue público. Los métodos POST exigen
+    una sesión autorizada y token CSRF.
+tags:
+  - name: Shoetrack
+    description: Páginas y formularios locales
+paths:
+  /:
+    get:
+      operationId: get_
+      tags: [Shoetrack]
+      summary: Entrada del sistema
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /login:
+    get:
+      operationId: get_login
+      tags: [Shoetrack]
+      summary: Formulario de acceso
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /recuperar:
+    get:
+      operationId: get_recuperar
+      tags: [Shoetrack]
+      summary: Formulario de recuperación
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_recuperar
+      tags: [Shoetrack]
+      summary: Solicitar recuperación de contraseña
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /restablecer:
+    get:
+      operationId: get_restablecer
+      tags: [Shoetrack]
+      summary: Abrir enlace de recuperación
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_restablecer
+      tags: [Shoetrack]
+      summary: Guardar contraseña nueva
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /catalogo:
+    get:
+      operationId: get_catalogo
+      tags: [Shoetrack]
+      summary: Catálogo público y búsqueda
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /catalogo/{id}:
+    get:
+      operationId: get_catalogo_id
+      tags: [Shoetrack]
+      summary: Detalle público del modelo
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+  /panel:
+    get:
+      operationId: get_panel
+      tags: [Shoetrack]
+      summary: Panel principal
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /usuarios:
+    get:
+      operationId: get_usuarios
+      tags: [Shoetrack]
+      summary: Listado de usuarios
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_usuarios
+      tags: [Shoetrack]
+      summary: Crear usuario
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /usuarios/{id}/rol:
+    post:
+      operationId: post_usuarios_id_rol
+      tags: [Shoetrack]
+      summary: Cambiar rol del usuario
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /usuarios/{id}/alternar:
+    post:
+      operationId: post_usuarios_id_alternar
+      tags: [Shoetrack]
+      summary: Activar o desactivar usuario
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /productos:
+    get:
+      operationId: get_productos
+      tags: [Shoetrack]
+      summary: Consultar modelos
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_productos
+      tags: [Shoetrack]
+      summary: Registrar modelo
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /productos/{id}/estado:
+    post:
+      operationId: post_productos_id_estado
+      tags: [Shoetrack]
+      summary: Cambiar estado de modelo
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /ubicaciones:
+    get:
+      operationId: get_ubicaciones
+      tags: [Shoetrack]
+      summary: Ver ubicaciones
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_ubicaciones
+      tags: [Shoetrack]
+      summary: Registrar ubicación física
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /inventario:
+    get:
+      operationId: get_inventario
+      tags: [Shoetrack]
+      summary: Ver existencias
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /inventario/recibir:
+    post:
+      operationId: post_inventario_recibir
+      tags: [Shoetrack]
+      summary: Registrar recepción de lote
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /inventario/transferir:
+    post:
+      operationId: post_inventario_transferir
+      tags: [Shoetrack]
+      summary: Transferir stock
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /movimientos:
+    get:
+      operationId: get_movimientos
+      tags: [Shoetrack]
+      summary: Consultar movimientos por modelo
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /ventas:
+    get:
+      operationId: get_ventas
+      tags: [Shoetrack]
+      summary: Consultar ventas
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_ventas
+      tags: [Shoetrack]
+      summary: Crear orden pendiente
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /ventas/{id}/comprobante:
+    get:
+      operationId: get_ventas_id_comprobante
+      tags: [Shoetrack]
+      summary: Comprobante interno imprimible
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+  /ventas/{id}/cobrar:
+    post:
+      operationId: post_ventas_id_cobrar
+      tags: [Shoetrack]
+      summary: Registrar pago
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /caja:
+    get:
+      operationId: get_caja
+      tags: [Shoetrack]
+      summary: Cierre y arqueo de caja
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+  /caja/cerrar:
+    post:
+      operationId: post_caja_cerrar
+      tags: [Shoetrack]
+      summary: Cerrar caja del día
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /envios:
+    get:
+      operationId: get_envios
+      tags: [Shoetrack]
+      summary: Consultar envíos
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_envios
+      tags: [Shoetrack]
+      summary: Crear envío
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /envios/{id}/estado:
+    post:
+      operationId: post_envios_id_estado
+      tags: [Shoetrack]
+      summary: Actualizar estado de despacho
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /garantias:
+    get:
+      operationId: get_garantias
+      tags: [Shoetrack]
+      summary: Consultar garantías
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+    post:
+      operationId: post_garantias
+      tags: [Shoetrack]
+      summary: Registrar garantía
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /garantias/{id}/dictamen:
+    post:
+      operationId: post_garantias_id_dictamen
+      tags: [Shoetrack]
+      summary: Registrar dictamen técnico
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /garantias/{id}/autorizar:
+    post:
+      operationId: post_garantias_id_autorizar
+      tags: [Shoetrack]
+      summary: Autorizar reembolso CR-001
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /garantias/{id}/reembolsar:
+    post:
+      operationId: post_garantias_id_reembolsar
+      tags: [Shoetrack]
+      summary: Registrar reembolso autorizado
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64}
+      requestBody:
+        description: Campos HTML documentados en la plantilla Thymeleaf correspondiente; incluye CSRF de Spring Security.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+  /auditoria:
+    get:
+      operationId: get_auditoria
+      tags: [Shoetrack]
+      summary: Auditoría por usuario, acción y fecha UTC
+      responses:
+        '200':
+          description: Página HTML cuando se permite acceso
+          content:
+            text/html:
+              schema:
+                type: string
+        '302':
+          description: Redirección después de formularios o solicitud de acceso
+        '403':
+          description: Usuario autenticado sin permiso

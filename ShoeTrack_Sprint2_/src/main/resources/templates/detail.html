@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Ficha técnica de calzado')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">FICHA TÉCNICA / SHOETRACK</span><h1 th:text="${product.name}"></h1><p th:text="${product.brand}+' · '+${product.sku}"></p></div><a class="btn btn-outline" th:href="@{/catalogo}">Volver al catálogo</a></div>
+<div class="two-cols"><section class="card product-detail-card"><div class="product-visual" style="height:330px;border-radius:10px"><img th:src="${#strings.isEmpty(product.imageUrl)} ? @{/img/shoe.svg} : ${product.imageUrl}" th:alt="${product.name}"></div>
+<div class="product-pricing" style="margin-top:20px"><strong th:text="'$'+${#numbers.formatDecimal(product.price,1,'POINT',0,'COMMA')}"></strong><span class="status" th:text="${product.status}"></span></div>
+<h2>Especificaciones</h2><p th:text="${product.description}"></p><p><b>Material:</b> <span th:text="${product.material}"></span></p><p><b>Categoría:</b> <span th:text="${product.category}"></span></p></section>
+<section class="card"><h2>Disponibilidad por tienda y talla</h2><p>Existencias actuales en cada ubicación para la variante de color registrada.</p>
+<div class="table-wrap"><table><thead><tr><th>Ubicación</th><th>Talla</th><th>Color</th><th>Disponible</th></tr></thead>
+<tbody><tr th:each="s:${variants}" th:if="${s.quantity > 0}"><td th:text="${s.location.name}"></td><td th:text="${s.size}"></td>
+<td th:text="${s.color}"></td><td><span class="quantity" th:text="${s.quantity}"></span></td></tr></tbody></table></div></section></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

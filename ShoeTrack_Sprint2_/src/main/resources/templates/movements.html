@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Movimientos')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">TRAZABILIDAD / KARDEX</span><h1>Historial de movimientos</h1><p>Recepciones, transferencias y ventas por talla, color y fechas.</p></div><a class="btn btn-outline" th:href="@{/inventario}">Volver al inventario</a></div>
+<form class="search-strip" method="get" th:action="@{/movimientos}"><label>Calzado
+<select name="productId"><option value="">Todos los modelos</option><option th:each="p:${products}" th:value="${p.id}" th:text="${p.sku}+' · '+${p.name}" th:selected="${productId == p.id}"></option></select></label>
+<label>Talla<input name="size" placeholder="Ej. 39" th:value="${size}"></label>
+<label>Color<input name="color" placeholder="Ej. Negro" th:value="${color}"></label>
+<label>Desde<input name="desde" type="date" th:value="${desde}"></label>
+<label>Hasta<input name="hasta" type="date" th:value="${hasta}"></label>
+<button class="btn btn-dark" type="submit">Filtrar historial</button><a class="text-link" th:href="@{/movimientos}">Limpiar</a></form>
+<section class="card"><div class="table-wrap"><table><thead><tr><th>Fecha UTC</th><th>SKU</th><th>Tipo</th><th>Talla/color</th><th>Origen</th><th>Destino</th><th>Cantidad</th><th>Responsable</th></tr></thead>
+<tbody><tr th:each="x:${moves}"><td th:text="${#temporals.format(x.occurredAt,'dd/MM/yyyy HH:mm')}"></td><td th:text="${x.product.sku}"></td><td><span class="status" th:text="${x.type}"></span></td>
+<td th:text="${x.size}+' / '+${x.color}"></td><td th:text="${x.origin != null ? x.origin.name : '—'}"></td><td th:text="${x.destination != null ? x.destination.name : '—'}"></td>
+<td th:text="${x.quantity}"></td><td th:text="${x.actor}"></td></tr><tr th:if="${#lists.isEmpty(moves)}"><td colspan="8">No hay movimientos con estos filtros.</td></tr></tbody></table></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Catálogo')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading catalog-heading"><div><span class="eyebrow">SNEAKER INVENTORY / COLOMBIA</span><h1>El catálogo ShoeTrack</h1><p>Explora los modelos, tallas y disponibilidad de nuestros puntos de venta.</p></div><div class="catalog-mark">ST<span>·</span>26</div></div>
+<form method="get" th:action="@{/catalogo}" class="search-strip"><label>Buscar<input name="q" th:value="${q}" placeholder="Modelo, marca o referencia..."></label>
+<label>Talla<input name="talla" th:value="${talla}" placeholder="Ej. 39"></label>
+<label>Precio mínimo<input name="min" type="number" min="0" th:value="${min}"></label><label>Precio máximo<input name="max" type="number" min="0" th:value="${max}"></label>
+<button class="btn btn-dark" type="submit">Filtrar</button><a class="text-link" th:href="@{/catalogo}">Limpiar</a></form>
+<div class="product-grid"><article class="product-card" th:each="row:${rows}" th:with="p=${row.product}">
+<div class="product-visual"><img th:src="${#strings.isEmpty(p.imageUrl)} ? @{/img/shoe.svg} : ${p.imageUrl}" th:alt="${p.name}"><span class="chip" th:text="${p.category}">Calzado</span></div>
+<div class="product-info"><small th:text="${p.brand}+' / '+${p.sku}"></small><h2 th:text="${p.name}">Modelo</h2>
+<p th:text="${p.description}"></p><div class="product-pricing"><strong th:text="'$'+${#numbers.formatDecimal(p.price,1,'POINT',0,'COMMA')}"></strong>
+<span th:text="${row.stockTotal}+' unidades'"></span></div><a class="text-link" th:href="@{/catalogo/{id}(id=${p.id})}">Ver ficha y disponibilidad →</a><div class="sizes"><b>Tallas:</b> <span th:text="${row.sizes}">37 38</span></div></div></article></div>
+<div class="empty" th:if="${#lists.isEmpty(rows)}">No encontramos modelos con esos filtros.</div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

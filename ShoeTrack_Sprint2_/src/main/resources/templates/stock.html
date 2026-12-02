@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Inventario por talla')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 2 / OPERACIONES</span><h1>Control de inventario</h1><p>Stock por modelo, ubicación, color y talla. Sin saldos negativos.</p></div><div class="actions"><a class="btn btn-outline" th:href="@{/ubicaciones}">Ubicaciones</a><a class="btn btn-dark" th:href="@{/movimientos}">Movimientos</a></div></div>
+<div class="two-cols" sec:authorize="hasRole('BODEGA')"><section class="card"><h2>Recepción de lote</h2><form th:action="@{/inventario/recibir}" method="post" class="form-grid">
+<label>Modelo<select name="productId" required><option th:each="p:${products}" th:value="${p.id}" th:text="${p.sku}+' · '+${p.name}"></option></select></label>
+<label>Ubicación destino<select name="locationId"><option th:each="l:${locations}" th:value="${l.id}" th:text="${l.name}"></option></select></label>
+<div class="grid-2"><label>Talla<input name="size" placeholder="39" required></label><label>Color<input name="color" placeholder="Negro" required></label></div>
+<label>Unidades recibidas<input type="number" name="quantity" min="1" required></label><button type="submit" class="btn btn-primary">Registrar recepción</button></form></section>
+<section class="card"><h2>Transferencia entre ubicaciones</h2><form th:action="@{/inventario/transferir}" method="post" class="form-grid">
+<label>Modelo<select name="productId"><option th:each="p:${products}" th:value="${p.id}" th:text="${p.sku}+' · '+${p.name}"></option></select></label>
+<div class="grid-2"><label>Origen<select name="originId"><option th:each="l:${locations}" th:value="${l.id}" th:text="${l.name}"></option></select></label>
+<label>Destino<select name="destinationId"><option th:each="l:${locations}" th:value="${l.id}" th:text="${l.name}"></option></select></label></div>
+<div class="grid-3"><label>Talla<input name="size" placeholder="39" required></label><label>Color<input name="color" placeholder="Negro" required></label><label>Unidades<input type="number" name="quantity" min="1" required></label></div>
+<button type="submit" class="btn btn-dark">Transferir stock</button></form></section></div>
+<section class="card"><div class="section-header"><h2>Existencias actuales</h2><small>Por variante y punto de almacenamiento</small></div><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Producto</th><th>Ubicación</th><th>Talla</th><th>Color</th><th>Unidades</th></tr></thead>
+<tbody><tr th:each="s:${stocks}"><td th:text="${s.product.sku}"></td><td th:text="${s.product.name}"></td><td th:text="${s.location.name}"></td>
+<td th:text="${s.size}"></td><td th:text="${s.color}"></td><td><span class="quantity" th:classappend="${s.quantity==0}?' zero':''" th:text="${s.quantity}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(stocks)}"><td colspan="6">Sin existencias todavía.</td></tr></tbody></table></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

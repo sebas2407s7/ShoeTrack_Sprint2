@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Punto de venta')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<div class="page-heading"><div><span class="eyebrow">SPRINT 2 / POS</span><h1>Punto de venta</h1><p>El vendedor genera la orden; el cajero cobra y descuenta el inventario.</p></div><div class="pill-hint">COP · Pesos colombianos</div></div>
+<section class="card" sec:authorize="hasAnyRole('VENDEDOR','CAJERO')"><h2>Crear una orden de venta</h2><form th:action="@{/ventas}" method="post" class="form-grid grid-3">
+<label>Modelo<select name="productId"><option th:each="p:${products}" th:value="${p.id}" th:text="${p.sku}+' · '+${p.name}+' · $'+${p.price}"></option></select></label>
+<label>Tienda / origen<select name="locationId"><option th:each="l:${locations}" th:value="${l.id}" th:text="${l.name}"></option></select></label>
+<label>Talla<input name="size" required placeholder="39"></label><label>Color<input name="color" required placeholder="Negro"></label>
+<label>Cantidad<input type="number" name="quantity" min="1" required value="1"></label><div class="align-end"><button type="submit" class="btn btn-primary">Crear orden pendiente</button></div></form></section>
+<section class="card"><h2>Órdenes y pagos</h2><p class="muted">El stock se descuenta al confirmar el pago; las ventas sin stock se rechazan.</p>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Fecha</th><th>Creada por</th><th>Total</th><th>Estado</th><th>Comprobante</th><th sec:authorize="hasRole('CAJERO')">Caja</th></tr></thead>
+<tbody><tr th:each="s:${sales}"><td><strong th:text="${s.code}"></strong></td><td th:text="${#temporals.format(s.createdAt,'dd/MM/yyyy HH:mm')}"></td><td th:text="${s.createdBy}"></td>
+<td th:text="'$'+${#numbers.formatDecimal(s.total,1,'POINT',0,'COMMA')}"></td><td><span class="status" th:text="${s.status}"></span></td><td><a class="text-link" th:href="@{/ventas/{id}/comprobante(id=${s.id})}">Ver / imprimir</a></td>
+<td sec:authorize="hasRole('CAJERO')"><form class="inline-form" th:if="${s.status.name() == 'PENDIENTE'}" th:action="@{/ventas/{id}/cobrar(id=${s.id})}" method="post">
+<select name="method"><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="TRANSFERENCIA">Transferencia</option></select>
+<button class="btn btn-dark small">Cobrar</button></form><span th:unless="${s.status.name() == 'PENDIENTE'}" class="muted" th:text="${s.paymentMethod}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(sales)}"><td colspan="6">Todavía no hay ventas.</td></tr></tbody></table></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

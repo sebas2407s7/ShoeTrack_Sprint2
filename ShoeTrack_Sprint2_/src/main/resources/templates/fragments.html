@@ -1,0 +1,27 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${title}+' · ShoeTrack'">ShoeTrack</title>
+<link rel="stylesheet" th:href="@{/css/app.css}"><link rel="icon" th:href="@{/img/shoe.svg}" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar" th:fragment="nav">
+  <div class="shell topbar-inner">
+    <a class="brand" th:href="@{/catalogo}"><span class="brand-icon">S</span><span>Shoe<span class="brand-light">Track</span><small>SPRINT 2 · GESTIÓN DE CALZADO</small></span></a>
+    <nav class="nav-links"><a th:href="@{/panel}" sec:authorize="isAuthenticated()">Panel</a><a th:href="@{/catalogo}">Catálogo</a>
+      <a th:href="@{/productos}" sec:authorize="hasAnyRole('GERENTE','BODEGA','ADMIN')">Productos</a>
+      <a th:href="@{/inventario}" sec:authorize="hasAnyRole('BODEGA','GERENTE','ADMIN')">Inventario</a>
+      <a th:href="@{/ubicaciones}" sec:authorize="hasAnyRole('BODEGA','GERENTE','ADMIN')">Ubicaciones</a>
+      <a th:href="@{/movimientos}" sec:authorize="hasAnyRole('BODEGA','GERENTE','AUDITOR','ADMIN')">Movimientos</a>
+      <a th:href="@{/ventas}" sec:authorize="hasAnyRole('VENDEDOR','CAJERO','GERENTE','ADMIN')">Ventas</a>
+      <a th:href="@{/caja}" sec:authorize="hasAnyRole('CAJERO','GERENTE','ADMIN')">Caja</a>
+      <a th:href="@{/usuarios}" sec:authorize="hasRole('ADMIN')">Usuarios</a>
+    </nav>
+    <div class="account"><span class="account-name" sec:authorize="isAuthenticated()" sec:authentication="name">usuario</span>
+       <form sec:authorize="isAuthenticated()" th:action="@{/salir}" method="post"><button class="btn btn-ghost small" type="submit">Salir</button></form>
+       <a sec:authorize="isAnonymous()" class="btn btn-dark small" th:href="@{/login}">Ingresar</a>
+    </div>
+  </div>
+</header>
+<footer class="foot" th:fragment="footer"><div class="shell">ShoeTrack · Sistema local de gestión de calzado <span>Java 21 · Spring Boot · H2 · Sprint 2</span></div></footer>
+</body></html>

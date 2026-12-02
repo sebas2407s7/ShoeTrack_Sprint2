@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Recuperación de contraseña')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header>
+<main class="shell main-wrap">
+<div class="alert good" th:if="${success}" th:text="${success}"></div>
+<div class="alert bad" th:if="${error}" th:text="${error}"></div>
+<section class="narrow card"><div class="eyebrow">RECUPERACIÓN LOCAL</div><h1>Restablecer acceso</h1>
+<p>Introduce el correo asociado a tu cuenta. El enlace de un uso se guardará en <code>data/recuperacion-local.txt</code> del proyecto. Caduca a los 30 minutos.</p>
+<form th:action="@{/recuperar}" method="post" class="form-grid"><label>Correo<input type="email" name="email" required placeholder="gerente@shoetrack.local"></label>
+<button class="btn btn-primary" type="submit">Generar enlace local</button></form><a th:href="@{/login}" class="text-link">Volver al inicio de sesión</a></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>
